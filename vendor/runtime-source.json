@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "repository": "cats-inc/cats-runtime",
-  "commit": "a1f898a2acf04d925171ae12d88b18cbe20538d7",
+  "commit": "070817d4d802d174424cd8e2d8531b4f0bcaa1b3",
   "version": "0.7.0",
-  "artifact": "vendor/cats-runtime-0.7.0-a1f898a2.tgz",
-  "sha256": "a19875fd4768992ec533a1c92513646024aabdddf86c42358049a17f0db3ca80"
+  "artifact": "vendor/cats-runtime-0.7.0-070817d4.tgz",
+  "sha256": "8491ea4d50b15a9990d35c098c224c0de8bfbb94cbc10fae0e27f288c9f24950"
 }

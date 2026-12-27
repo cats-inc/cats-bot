@@ -4,9 +4,9 @@ Bot consumes an exact packed Runtime artifact through its process/HTTP boundary,
 never source imports from another checkout.
 
 <!-- runtime-pin:start -->
-Source `a1f898a2acf04d925171ae12d88b18cbe20538d7`, package version 0.7.0.
-Artifact: `vendor/cats-runtime-0.7.0-a1f898a2.tgz`; 1,911,364 bytes.
-SHA-256: `a19875fd4768992ec533a1c92513646024aabdddf86c42358049a17f0db3ca80`.
+Source `070817d4d802d174424cd8e2d8531b4f0bcaa1b3`, package version 0.7.0.
+Artifact: `vendor/cats-runtime-0.7.0-070817d4.tgz`; 1,928,223 bytes.
+SHA-256: `8491ea4d50b15a9990d35c098c224c0de8bfbb94cbc10fae0e27f288c9f24950`.
 <!-- runtime-pin:end -->
 
 `vendor/runtime-source.json` is the machine-readable source/artifact pin, and
@@ -68,6 +68,15 @@ answers by continuing the conversation in a new session (cats-bot#139). Beyond t
 - #239 to #241: on Windows every CLI Runtime starts is ended with its process tree.
 
 #236 changes the catalog-maintenance skill and #238 CI and tests; neither reaches the package.
+
+Bot 0.5.17 selects Runtime main at `070817d4d802d174424cd8e2d8531b4f0bcaa1b3`. The package version stays
+0.7.0. Beyond the 0.5.16 pin it adds:
+- #245 and #246: background session scans back off while idle, and concurrent npm checks of several providers
+  share one listing. Neither has an effect in Bot, which starts Runtime with those scans off and one provider.
+  Bot does get the reuse of unchanged Codex log summaries.
+- #247: the model catalogs of eight CLIs as of 2026-12-26, including all six that Bot offers. It also moves
+  Runtime's Antigravity image profile to Gemini Helium, which Bot does not use, and reads agy 1.6.4's
+  `subagent` steps as tool calls.
 
 The candidate separates legacy ephemeral CLI startup (30 seconds) from provider
 silence after init (120 seconds), preventing a reasoning agy turn from being killed
