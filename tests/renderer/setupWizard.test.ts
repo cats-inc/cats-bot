@@ -176,8 +176,11 @@ test('every fact a row can show has its Traditional Chinese', () => {
 
 test('the model field follows the catalog, as Cats Chat does (FR-16)', () => {
   const claude = readPackagedModelCatalog('claude');
-  assert.equal(modelOptions(claude).find((option) => option.value === 'opus')?.text, 'Opus 5.5 (default)');
-  assert.equal(modelOptions(claude).find((option) => option.value === 'sonnet')?.text, 'Sonnet 5.5', 'only the default is marked');
+  // Labels come from the pinned Runtime, so a catalog refresh changes them without a Bot change.
+  const label = (id: string) => claude.models.find((model) => model.id === id)!.label;
+  assert.match(label('opus'), /^Opus /);
+  assert.equal(modelOptions(claude).find((option) => option.value === 'opus')?.text, `${label('opus')} (default)`);
+  assert.equal(modelOptions(claude).find((option) => option.value === 'sonnet')?.text, label('sonnet'), 'only the default is marked');
   const [effort] = modelControls(claude, 'opus');
   assert.equal(effort!.label, 'Reasoning effort');
   assert.equal(Object.hasOwn(zhTW, 'Reasoning effort'), false, 'catalog text is shown as the catalog wrote it');
